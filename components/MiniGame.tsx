@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import type { GameConfig } from '../types';
+import type { GameConfig, MemoryItem } from '../types';
 import RocketIcon from './icons/RocketIcon';
 
 interface MiniGameProps {
@@ -13,21 +13,41 @@ const MiniGame: React.FC<MiniGameProps> = ({ config, onComplete }) => {
   const [gameState, setGameState] = useState<'playing' | 'won' | 'lost'>('playing');
   const [message, setMessage] = useState('');
 
+  // Typing Game State
+  const [typingInput, setTypingInput] = useState('');
+
+  // Memory Game State
+  const [memoryCards, setMemoryCards] = useState<MemoryItem[]>([]);
+  const [flippedIds, setFlippedIds] = useState<string[]>([]);
+  const [matchedIds, setMatchedIds] = useState<string[]>([]);
+
   // Reset state when config changes
   useEffect(() => {
     setProgress(0);
     setGameState('playing');
     setMessage('');
+    setTypingInput('');
+    setMatchedIds([]);
+    setFlippedIds([]);
+
+    // Setup Memory Game
+    if (config.type === 'memory' && config.memoryItems) {
+      // Duplicate items are assumed to be passed in config as pairs, 
+      // or we just shuffle the list provided.
+      // Simple Fisher-Yates shuffle
+      const shuffled = [...config.memoryItems].sort(() => Math.random() - 0.5);
+      setMemoryCards(shuffled);
+    }
   }, [config]);
+
+  // --- Handlers ---
 
   const handleClicker = () => {
     if (gameState !== 'playing') return;
     const newProgress = progress + (100 / (config.target || 10));
     if (newProgress >= 100) {
       setProgress(100);
-      setGameState('won');
-      setMessage('¡Excelente trabajo!');
-      setTimeout(onComplete, 1500);
+      handleWin('¡Excelente trabajo!');
     } else {
       setProgress(newProgress);
     }
@@ -36,9 +56,7 @@ const MiniGame: React.FC<MiniGameProps> = ({ config, onComplete }) => {
   const handleQuiz = (index: number) => {
     if (gameState !== 'playing') return;
     if (index === config.correctAnswer) {
-      setGameState('won');
-      setMessage('¡Correcto!');
-      setTimeout(onComplete, 1500);
+      handleWin('¡Correcto!');
     } else {
       setMessage('Ups, intenta de nuevo.');
     }
@@ -46,9 +64,53 @@ const MiniGame: React.FC<MiniGameProps> = ({ config, onComplete }) => {
 
   const handleSwitch = () => {
      if (gameState !== 'playing') return;
-     setGameState('won');
-     setMessage('¡Activado!');
-     setTimeout(onComplete, 1500);
+     handleWin('¡Activado!');
+  };
+
+  const handleTyping = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (gameState !== 'playing') return;
+    const val = e.target.value;
+    setTypingInput(val);
+
+    if (config.typingTarget && val.toLowerCase() === config.typingTarget.toLowerCase()) {
+        handleWin('¡Escrito perfecto!');
+    }
+  };
+
+  const handleMemoryClick = (item: MemoryItem) => {
+    if (gameState !== 'playing') return;
+    if (matchedIds.includes(item.id) || flippedIds.includes(item.id)) return;
+    if (flippedIds.length >= 2) return;
+
+    const newFlipped = [...flippedIds, item.id];
+    setFlippedIds(newFlipped);
+
+    if (newFlipped.length === 2) {
+        const card1 = memoryCards.find(c => c.id === newFlipped[0]);
+        const card2 = memoryCards.find(c => c.id === newFlipped[1]);
+
+        if (card1 && card2 && card1.matchId === card2.matchId) {
+            // Match found
+            const newMatched = [...matchedIds, card1.id, card2.id];
+            setMatchedIds(newMatched);
+            setFlippedIds([]);
+            
+            if (newMatched.length === memoryCards.length) {
+                handleWin('¡Memoria fotográfica!');
+            }
+        } else {
+            // No match
+            setTimeout(() => {
+                setFlippedIds([]);
+            }, 1000);
+        }
+    }
+  };
+
+  const handleWin = (msg: string) => {
+    setGameState('won');
+    setMessage(msg);
+    setTimeout(onComplete, 1500);
   };
 
   return (
@@ -65,7 +127,7 @@ const MiniGame: React.FC<MiniGameProps> = ({ config, onComplete }) => {
         </div>
       ) : (
         <>
-            <h4 className="text-xl font-bold text-white mb-4">{config.instruction}</h4>
+            <h4 className="text-lg font-bold text-white mb-4 leading-tight">{config.instruction}</h4>
             
             {/* CLICKER GAME UI */}
             {config.type === 'clicker' && (
@@ -114,6 +176,53 @@ const MiniGame: React.FC<MiniGameProps> = ({ config, onComplete }) => {
                     <p className="mt-14 text-sm text-white/80">{config.buttonLabel}</p>
                 </div>
             )}
+
+            {/* TYPING GAME UI */}
+            {config.type === 'typing' && (
+                <div className="w-full max-w-xs">
+                    <div className="bg-black/40 p-3 rounded-lg mb-4 border border-white/10">
+                        <code className="text-yellow-300 font-mono text-lg">{config.typingTarget}</code>
+                    </div>
+                    <input 
+                        type="text" 
+                        value={typingInput}
+                        onChange={handleTyping}
+                        placeholder="Escribe aquí..."
+                        className="w-full px-4 py-2 rounded-lg text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-400 font-mono text-center"
+                        autoFocus
+                    />
+                </div>
+            )}
+
+            {/* MEMORY GAME UI */}
+            {config.type === 'memory' && (
+                <div className="grid grid-cols-2 gap-3 w-full max-w-xs">
+                    {memoryCards.map((card) => {
+                        const isFlipped = flippedIds.includes(card.id) || matchedIds.includes(card.id);
+                        const isMatched = matchedIds.includes(card.id);
+                        
+                        return (
+                            <button
+                                key={card.id}
+                                onClick={() => handleMemoryClick(card)}
+                                disabled={isFlipped}
+                                className={`
+                                    h-20 rounded-lg border-2 transition-all duration-300 transform
+                                    flex items-center justify-center text-sm font-bold
+                                    ${isMatched ? 'opacity-50 cursor-default' : 'cursor-pointer active:scale-95 hover:scale-105'}
+                                    ${isFlipped 
+                                        ? 'bg-white text-blue-600 border-blue-400 rotate-0' 
+                                        : 'bg-blue-600 text-transparent border-white/20 rotate-y-180'
+                                    }
+                                `}
+                            >
+                                {isFlipped ? card.content : '?'}
+                            </button>
+                        );
+                    })}
+                </div>
+            )}
+
         </>
       )}
     </div>

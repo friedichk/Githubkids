@@ -34,10 +34,9 @@ const App: React.FC = () => {
       bgColor: "bg-gradient-to-br from-purple-500 to-fuchsia-600",
       icon: MagicWandIcon,
       gameConfig: {
-        type: 'quiz',
-        instruction: "¿Cuál es el mejor Prompt?",
-        options: ["Haz una web bonita", "Eres experto. Crea una web de gatos con fondo azul"],
-        correctAnswer: 1
+        type: 'typing',
+        instruction: "Escribe la palabra clave para empezar:",
+        typingTarget: "Experto",
       }
     },
     {
@@ -62,10 +61,14 @@ const App: React.FC = () => {
       bgColor: "bg-gradient-to-br from-green-500 to-emerald-600",
       icon: RobotIcon,
       gameConfig: {
-        type: 'quiz',
-        instruction: "El fondo es aburrido. ¿Qué le dices a la IA?",
-        options: ["¡Está feo!", "Cambia el fondo a un degradado espacial"],
-        correctAnswer: 1
+        type: 'memory',
+        instruction: "Encuentra los pares para mejorar la web:",
+        memoryItems: [
+            { id: '1a', content: 'Botón', matchId: '1' },
+            { id: '1b', content: 'Grande', matchId: '1' },
+            { id: '2a', content: 'Fondo', matchId: '2' },
+            { id: '2b', content: 'Espacial', matchId: '2' }
+        ]
       }
     },
     {
