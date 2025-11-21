@@ -95,9 +95,15 @@ const App: React.FC = () => {
           ))}
         </div>
       </main>
-      <footer className="text-center py-8 bg-blue-100 mt-12">
+      <footer className="text-center py-8 bg-blue-100 mt-12 border-t border-blue-200">
         <p className="text-blue-700 font-semibold">¡Felicidades, pequeño programador!</p>
         <p className="text-blue-600 mt-1">Sigue creando cosas asombrosas. ✨</p>
+        
+        <div className="mt-8 pt-4 border-t border-blue-200/50 inline-block px-8">
+          <p className="text-blue-800 font-medium">
+            Autor: Juan Antonio Pila
+          </p>
+        </div>
       </footer>
     </div>
   );
