@@ -10,101 +10,196 @@ import type { Step } from './types';
 
 const App: React.FC = () => {
 
+  // Updated steps with Vercel and Game Configs
   const tutorialSteps: Step[] = [
     {
       stepNumber: 1,
       title: "¡Hola, Google AI Studio!",
-      description: "Primero, viaja al increíble mundo de Google AI Studio. Busca el botón mágico que dice 'Create Web App'. ¡Ahí comienza nuestra aventura!",
-      image: "https://picsum.photos/seed/ai-studio/600/400",
-      bgColor: "bg-gradient-to-br from-blue-500 to-blue-600",
+      description: "Accede a aistudio.google.com e inicia sesión con tu cuenta de Google. Busca el botón azul 'Create New' en la esquina superior izquierda. Este es tu centro de mando donde la Inteligencia Artificial se convierte en tu compañera de programación.",
+      image: "https://picsum.photos/seed/step1_ai/600/400",
+      bgColor: "bg-gradient-to-br from-blue-500 to-indigo-600",
       icon: RobotIcon,
+      gameConfig: {
+        type: 'clicker',
+        instruction: "¡Haz clic rápido para iniciar sesión en la nave espacial!",
+        target: 5,
+        buttonLabel: "LOGIN"
+      }
     },
     {
       stepNumber: 2,
-      title: "¡Pide tu Deseo Mágico!",
-      description: "Ahora, como un genio de la lámpara, dile a la IA qué página web sueñas. Esto se llama 'prompt'. Sé claro y divertido. Por ejemplo: 'Crea una página sobre unicornios que aman la pizza'.",
-      image: "https://picsum.photos/seed/prompt/600/400",
-      bgColor: "bg-gradient-to-br from-purple-500 to-purple-600",
+      title: "¡Pide tu Deseo (El Prompt)!",
+      description: "La clave está en el 'Prompt'. Usa esta fórmula maestra: ROL (Ej: Eres un experto web) + MISIÓN (Crea una landing page) + DETALLES (fondo oscuro, tipografía neón). Cuanto más específico seas, mejor será el resultado.",
+      image: "https://picsum.photos/seed/step2_prompt/600/400",
+      bgColor: "bg-gradient-to-br from-purple-500 to-fuchsia-600",
       icon: MagicWandIcon,
+      gameConfig: {
+        type: 'quiz',
+        instruction: "¿Cuál es el mejor Prompt?",
+        options: ["Haz una web bonita", "Eres experto. Crea una web de gatos con fondo azul"],
+        correctAnswer: 1
+      }
     },
     {
       stepNumber: 3,
-      title: "¡Abracadabra! Genera tu App",
-      description: "Con tu deseo escrito, presiona el botón de 'Generar'. La IA usará su magia para escribir todo el código por ti. ¡Es como ver a un hechicero en acción!",
-      image: "https://picsum.photos/seed/generate/600/400",
-      bgColor: "bg-gradient-to-br from-pink-500 to-pink-600",
+      title: "¡Abracadabra! Generando",
+      description: "Al presionar 'Run', la IA comenzará a escribir código HTML, CSS y JavaScript. No te asustes por el texto técnico; observa el panel de vista previa (Preview) a la derecha para ver cómo tu web se construye visualmente en tiempo real.",
+      image: "https://picsum.photos/seed/step3_code/600/400",
+      bgColor: "bg-gradient-to-br from-pink-500 to-rose-600",
       icon: MagicWandIcon,
+      gameConfig: {
+        type: 'clicker',
+        instruction: "¡Genera código presionando 'RUN'!",
+        target: 8,
+        buttonLabel: "RUN CODE"
+      }
     },
     {
       stepNumber: 4,
-      title: "¡Tu App está viva!",
-      description: "¡Felicidades! Tu aplicación ha nacido. Puedes jugar con ella y ver cómo funciona. ¡Es tu primera creación con IA!",
-      image: "https://picsum.photos/seed/preview/600/400",
-      bgColor: "bg-gradient-to-br from-green-500 to-green-600",
+      title: "¡Prueba y Mejora (Iteración)!",
+      description: "¿El botón es muy pequeño? ¿El color no te gusta? No necesitas saber código. Simplemente escribe en el chat: 'Haz el botón más grande' o 'Cambia el fondo a un degradado espacial'. La IA reescribirá el código por ti.",
+      image: "https://picsum.photos/seed/step4_refine/600/400",
+      bgColor: "bg-gradient-to-br from-green-500 to-emerald-600",
       icon: RobotIcon,
+      gameConfig: {
+        type: 'quiz',
+        instruction: "El fondo es aburrido. ¿Qué le dices a la IA?",
+        options: ["¡Está feo!", "Cambia el fondo a un degradado espacial"],
+        correctAnswer: 1
+      }
     },
     {
       stepNumber: 5,
-      title: "¡Vamos a GitHub!",
-      description: "Es hora de guardar tu tesoro. Busca un botón para exportar o 'Subir a GitHub'. GitHub es como una biblioteca gigante para guardar todos tus proyectos de código.",
-      image: "https://picsum.photos/seed/github-export/600/400",
-      bgColor: "bg-gradient-to-br from-gray-700 to-gray-800",
+      title: "¡Conexión con GitHub!",
+      description: "Cuando tu obra maestra esté lista, busca el icono de GitHub (o el botón 'Export') en la parte superior derecha del editor. Esto vinculará tu proyecto con GitHub para guardarlo en la nube de forma segura y permanente.",
+      image: "https://picsum.photos/seed/step5_export/600/400",
+      bgColor: "bg-gradient-to-br from-gray-700 to-gray-900",
       icon: GithubIcon,
+      gameConfig: {
+        type: 'switch',
+        instruction: "Conecta el cable a GitHub",
+        buttonLabel: "CONECTAR"
+      }
     },
     {
       stepNumber: 6,
-      title: "¡Crea tu Repositorio Secreto!",
-      description: "En GitHub, dale un nombre a tu proyecto, como 'MiWebDeUnicornios'. Este será tu 'repositorio', una carpeta especial para tu app.",
-      image: "https://picsum.photos/seed/github-repo/600/400",
-      bgColor: "bg-gradient-to-br from-gray-700 to-gray-800",
+      title: "¡Crea tu Repositorio!",
+      description: "Se abrirá una ventana emergente. Debes darle un nombre a tu repositorio (tu carpeta en la nube). Consejo Pro: usa minúsculas y guiones, sin espacios (ej: mi-super-web). Marca la casilla 'Public' y haz clic en 'Create Repository'.",
+      image: "https://picsum.photos/seed/step6_repo/600/400",
+      bgColor: "bg-gradient-to-br from-slate-600 to-slate-800",
       icon: GithubIcon,
+      gameConfig: {
+        type: 'quiz',
+        instruction: "Elige el nombre correcto para el repo:",
+        options: ["Mi Web Increible", "mi-web-increible"],
+        correctAnswer: 1
+      }
     },
     {
       stepNumber: 7,
-      title: "¡La Magia de GitHub Pages!",
-      description: "Dentro de los ajustes de tu repositorio, busca la sección 'Pages'. Es un hechizo que convierte tu código en una página web real que todos pueden visitar.",
-      image: "https://picsum.photos/seed/github-pages/600/400",
-      bgColor: "bg-gradient-to-br from-teal-500 to-teal-600",
+      title: "¡Configura GitHub Pages!",
+      description: "Ahora ve a github.com y entra en tu nuevo repositorio. En la barra de herramientas superior, haz clic en la pestaña 'Settings' (el engranaje). Luego, en el menú lateral izquierdo, busca y haz clic en la sección 'Pages'.",
+      image: "https://picsum.photos/seed/step7_settings/600/400",
+      bgColor: "bg-gradient-to-br from-teal-500 to-cyan-600",
       icon: GithubIcon,
+      gameConfig: {
+        type: 'clicker',
+        instruction: "¡Busca y haz click en el engranaje!",
+        target: 3,
+        buttonLabel: "SETTINGS"
+      }
     },
     {
       stepNumber: 8,
-      title: "¡Publica tu Obra Maestra!",
-      description: "Elige la rama 'main' (es la principal) y dale a 'Guardar'. GitHub empezará a preparar tu página para el gran lanzamiento. ¡Qué emoción!",
-      image: "https://picsum.photos/seed/publish/600/400",
-      bgColor: "bg-gradient-to-br from-teal-500 to-teal-600",
+      title: "¡Lanzamiento Mundial!",
+      description: "Dentro de Pages, bajo 'Build and deployment', verás la opción 'Branch'. Haz clic en el menú que dice 'None' y selecciona 'main'. Asegúrate que la carpeta sea '/ (root)' y pulsa el botón 'Save'. ¡El despliegue ha comenzado!",
+      image: "https://picsum.photos/seed/step8_launch/600/400",
+      bgColor: "bg-gradient-to-br from-orange-500 to-red-500",
       icon: RocketIcon,
+      gameConfig: {
+        type: 'switch',
+        instruction: "Cambia la rama a MAIN para despegar",
+        buttonLabel: "DEPLOY"
+      }
     },
     {
       stepNumber: 9,
-      title: "¡Tu Web está en Internet!",
-      description: "Después de unos minutos, GitHub te dará un enlace. ¡Esa es tu página web! Cópiala y compártela con tus amigos, familia y ¡todo el mundo!",
-      image: "https://picsum.photos/seed/live-site/600/400",
-      bgColor: "bg-gradient-to-br from-yellow-500 to-orange-500",
+      title: "¡Tu Link Mágico!",
+      description: "Espera unos instantes y refresca la página de GitHub. En la parte superior aparecerá un recuadro con un enlace (ej: usuario.github.io/repo). ¡Felicidades! Ese enlace es público y puedes enviárselo a cualquier persona en el mundo.",
+      image: "https://picsum.photos/seed/step9_link/600/400",
+      bgColor: "bg-gradient-to-br from-yellow-500 to-amber-600",
       icon: RocketIcon,
+      gameConfig: {
+        type: 'clicker',
+        instruction: "¡Celebra! Haz click para soltar confeti",
+        target: 10,
+        buttonLabel: "¡FIESTA!"
+      }
+    },
+    {
+      stepNumber: 10,
+      title: "¡Nivel Pro: Vercel!",
+      description: "Para velocidades de carga instantáneas, ve a vercel.com y regístrate con GitHub. Haz clic en 'Add New Project', selecciona tu repositorio de la lista y dale a 'Deploy'. Vercel actualizará tu web automáticamente cada vez que cambies el código.",
+      image: "https://picsum.photos/seed/step10_vercel/600/400",
+      bgColor: "bg-gradient-to-br from-black to-gray-800 border border-gray-700",
+      icon: RocketIcon,
+      gameConfig: {
+        type: 'switch',
+        instruction: "Activa el modo TURBO con Vercel",
+        buttonLabel: "TURBO MODE"
+      }
     }
   ];
 
+  // Updated Logo URL
+  const JUAN_CREATIVE_LOGO = "https://juanantoniopila.com/wp-content/uploads/elementor/thumbs/cropped-logo-web-02-02-02-qy2fnhpyzdi6xttdg5faws7vwk2faknvtuzvkjbp4m.png";
+
   return (
-    <div className="bg-blue-50 min-h-screen">
-      <Header />
-      <main className="container mx-auto px-4 py-12 sm:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
+    <div className="bg-slate-50 min-h-screen flex flex-col font-sans">
+      <Header logoUrl={JUAN_CREATIVE_LOGO} />
+      
+      <main className="container mx-auto px-4 py-12 flex-grow">
+        <div className="text-center mb-16 max-w-4xl mx-auto">
+          <h2 className="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 mb-6 py-2">
+            Guía Mágica Interactiva
+          </h2>
+          <p className="text-xl text-slate-600 leading-relaxed">
+            Aprende a crear tu web jugando. Gira cada tarjeta para completar el minijuego y avanzar en tu conocimiento.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 perspective-origin-center">
           {tutorialSteps.map(step => (
             <StepCard key={step.stepNumber} step={step} />
           ))}
         </div>
       </main>
-      <footer className="text-center py-8 bg-blue-100 mt-12 border-t border-blue-200">
-        <p className="text-blue-700 font-semibold">¡Felicidades, pequeño programador!</p>
-        <p className="text-blue-600 mt-1">Sigue creando cosas asombrosas. ✨</p>
-        
-        <div className="mt-8 pt-4 border-t border-blue-200/50 inline-block px-8">
-          <p className="text-blue-800 font-medium">
-            Autor: Juan Antonio Pila
-          </p>
+
+      <footer className="bg-white border-t border-slate-200 py-16 mt-20">
+        <div className="container mx-auto px-4 text-center">
+          <div className="mb-10">
+             <p className="text-3xl text-slate-800 font-bold mb-3">¡Misión Cumplida!</p>
+             <p className="text-slate-500">Ahora tienes los superpoderes para crear lo que imagines.</p>
+          </div>
+          
+          <div className="inline-flex flex-col items-center justify-center p-8 bg-gradient-to-b from-slate-50 to-white rounded-2xl border border-slate-100 shadow-sm transform hover:-translate-y-1 transition-transform duration-300">
+            <p className="text-xs text-slate-400 uppercase tracking-[0.2em] font-bold mb-3">Diseñado con pasión por</p>
+            <div className="relative">
+                <p className="text-3xl font-black text-slate-800 font-['Fredoka'] tracking-wide z-10 relative">
+                  Juan Antonio Pila
+                </p>
+                <div className="absolute -bottom-2 left-0 w-full h-3 bg-yellow-300/50 -rotate-1 -z-0 rounded-full"></div>
+            </div>
+          </div>
         </div>
       </footer>
+      
+      <style>{`
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+      `}</style>
     </div>
   );
 };
